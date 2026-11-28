@@ -123,6 +123,76 @@ export const fetchLatestDetection = async () => {
   }
 };
 
+// ---------------------------------------------------------
+// Persistent Database & Analytics APIs
+// ---------------------------------------------------------
+
+export const fetchDatabaseStatus = async () => {
+  try {
+    const res = await fetch(`${API_BASE}/database/status`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.error('fetchDatabaseStatus error:', err);
+    return { status: 'disconnected', error: err.message };
+  }
+};
+
+export const fetchTrafficRecords = async (limit = 20) => {
+  try {
+    const res = await fetch(`${API_BASE}/analytics/traffic-records?limit=${limit}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.error('fetchTrafficRecords error:', err);
+    return { count: 0, records: [] };
+  }
+};
+
+export const fetchSignalHistory = async (limit = 20) => {
+  try {
+    const res = await fetch(`${API_BASE}/analytics/signal-history?limit=${limit}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.error('fetchSignalHistory error:', err);
+    return { count: 0, history: [] };
+  }
+};
+
+export const fetchEmergencyEvents = async (limit = 20) => {
+  try {
+    const res = await fetch(`${API_BASE}/analytics/emergency-events?limit=${limit}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.error('fetchEmergencyEvents error:', err);
+    return { count: 0, events: [] };
+  }
+};
+
+export const fetchSimulationResults = async (limit = 20) => {
+  try {
+    const res = await fetch(`${API_BASE}/analytics/simulation-results?limit=${limit}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.error('fetchSimulationResults error:', err);
+    return { count: 0, results: [] };
+  }
+};
+
+export const fetchAnalyticsSummary = async () => {
+  try {
+    const res = await fetch(`${API_BASE}/analytics/summary`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.error('fetchAnalyticsSummary error:', err);
+    return null;
+  }
+};
+
 export const connectTrafficWebSocket = (onMessage, onOpen, onClose) => {
   const wsHost = typeof window !== 'undefined' ? (window.location.hostname || '127.0.0.1') : '127.0.0.1';
   const wsUrl = `ws://${wsHost}:8002/ws/traffic`;

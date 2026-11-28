@@ -18,8 +18,8 @@ cleanup() {
 }
 trap cleanup SIGINT SIGTERM
 
-echo "[1/2] Starting FastAPI Backend on http://127.0.0.1:8001..."
-./venv/bin/uvicorn backend.main:app --host 0.0.0.0 --port 8001 --reload &
+echo "[1/2] Starting FastAPI Backend on http://127.0.0.1:8002..."
+./venv/bin/uvicorn backend.main:app --host 0.0.0.0 --port 8002 --reload &
 BACKEND_PID=$!
 
 echo "[2/2] Starting React + Vite Dashboard on http://localhost:5174..."
@@ -29,7 +29,7 @@ FRONTEND_PID=$!
 echo ""
 echo "Crossroads AI is up and running!"
 echo "Dashboard UI: http://localhost:5174"
-echo "Backend API Docs: http://localhost:8001/docs"
+echo "Backend API Docs: http://localhost:8002/docs"
 echo "Press Ctrl+C to stop both servers."
 echo "=================================================="
 
