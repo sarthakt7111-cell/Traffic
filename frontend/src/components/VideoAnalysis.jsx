@@ -4,9 +4,12 @@ import {
   AlertCircle, Sparkles, BarChart3, Car, Bike, Bus, Truck, Eye,
   RefreshCw, Zap, ShieldCheck
 } from 'lucide-react';
-import { uploadAndAnalyzeVideo, runDemoMedia } from '../services/api';
+import { uploadAndAnalyzeVideo, runDemoMedia, BACKEND_BASE } from '../services/api';
 
-const BACKEND_BASE = `http://${typeof window !== 'undefined' ? (window.location.hostname || '127.0.0.1') : '127.0.0.1'}:8002`;
+const resolveMediaUrl = (url) => {
+  if (!url) return null;
+  return /^https?:\/\//i.test(url) ? url : `${BACKEND_BASE}${url}`;
+};
 
 export default function VideoAnalysis({ onAnalysisComplete }) {
   const [activeTab, setActiveTab] = useState('upload'); // 'upload' | 'demo' | 'webcam'
@@ -77,9 +80,7 @@ export default function VideoAnalysis({ onAnalysisComplete }) {
 
     try {
       const response = await uploadAndAnalyzeVideo(selectedFile, confidence);
-      const annotatedUrl = response.annotated_video_url
-        ? `${BACKEND_BASE}${response.annotated_video_url}`
-        : null;
+      const annotatedUrl = resolveMediaUrl(response.annotated_video_url);
 
       setAnnotatedMediaUrl(annotatedUrl);
       setDetectionResult(response);
@@ -116,9 +117,7 @@ export default function VideoAnalysis({ onAnalysisComplete }) {
     try {
       const response = await runDemoMedia(preset);
       setIsImage(response.file_type === 'image');
-      const annotatedUrl = response.annotated_video_url
-        ? `${BACKEND_BASE}${response.annotated_video_url}`
-        : null;
+      const annotatedUrl = resolveMediaUrl(response.annotated_video_url);
 
       setAnnotatedMediaUrl(annotatedUrl);
       setDetectionResult(response);

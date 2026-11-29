@@ -1,8 +1,14 @@
 // Crossroads AI - API & WebSocket Service Layer
 
-// Direct backend communication bypassing Vite dev proxy to avoid sandbox EPERM issues
-const BACKEND_HOST = typeof window !== 'undefined' ? (window.location.hostname || '127.0.0.1') : '127.0.0.1';
-const API_BASE = `http://${BACKEND_HOST}:8002/api`;
+// Use VITE_API_URL in production (e.g. https://your-backend.onrender.com),
+// falling back to the local backend on port 8002 during local development.
+const DEFAULT_HOST = typeof window !== 'undefined' ? (window.location.hostname || '127.0.0.1') : '127.0.0.1';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim();
+export const BACKEND_BASE = rawApiUrl
+  ? rawApiUrl.replace(/\/+$/, '').replace(/\/api$/, '')
+  : `http://${DEFAULT_HOST}:8002`;
+
+const API_BASE = `${BACKEND_BASE}/api`;
 
 export const fetchHealth = async () => {
   try {
@@ -194,8 +200,10 @@ export const fetchAnalyticsSummary = async () => {
 };
 
 export const connectTrafficWebSocket = (onMessage, onOpen, onClose) => {
-  const wsHost = typeof window !== 'undefined' ? (window.location.hostname || '127.0.0.1') : '127.0.0.1';
-  const wsUrl = `ws://${wsHost}:8002/ws/traffic`;
+  const rawWsUrl = (import.meta.env.VITE_WS_URL || '').trim();
+  const wsUrl = rawWsUrl
+    ? rawWsUrl.replace(/\/+$/, '')
+    : `${BACKEND_BASE.replace(/^http/, 'ws')}/ws/traffic`;
 
   const ws = new WebSocket(wsUrl);
 

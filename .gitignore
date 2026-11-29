@@ -10,6 +10,8 @@ dist/
 build/
 .eggs/
 .env
+.env.local
+.env.*.local
 .venv
 
 # YOLO / ML model weights (large binary files)

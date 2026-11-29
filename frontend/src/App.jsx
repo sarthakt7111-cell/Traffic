@@ -7,7 +7,7 @@ import VideoAnalysis from './components/VideoAnalysis';
 import SimulationView from './components/SimulationView';
 import AnalyticsChart from './components/AnalyticsChart';
 import EmergencyModal from './components/EmergencyModal';
-import { fetchHealth, fetchDashboard, connectTrafficWebSocket } from './services/api';
+import { fetchHealth, fetchDashboard, connectTrafficWebSocket, BACKEND_BASE } from './services/api';
 import { AlertCircle, RefreshCw } from 'lucide-react';
 
 export default function App() {
@@ -148,7 +148,7 @@ export default function App() {
             <div className="flex items-center space-x-2">
               <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
               <span>
-                Backend server is connecting or starting up at <code className="bg-slate-900 px-1 py-0.5 rounded">http://127.0.0.1:8002</code>. Real-time telemetry will sync automatically.
+                Backend server is connecting or starting up at <code className="bg-slate-900 px-1 py-0.5 rounded">{BACKEND_BASE}</code>. Real-time telemetry will sync automatically.
               </span>
             </div>
             <button
